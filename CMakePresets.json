@@ -1,0 +1,81 @@
+{
+	"version": 6,
+
+	"cmakeMinimumRequired": {
+		"major": 4,
+		"minor": 3,
+		"patch": 1
+	},
+
+	"configurePresets": [
+		{
+			"name": "windows-debug",
+			"displayName": "Windows Debug",
+			"description": "Configuração de desenvolvimento e depuração",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "x64",
+			"binaryDir": "${sourceDir}/build/debug",
+			"cacheVariables": {
+				"CMAKE_CXX_STANDARD": "20",
+				"BUILD_TESTS": "ON",
+				"CMAKE_TOOLCHAIN_FILE": {
+					"value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+					"type": "FILEPATH"
+				},
+				"VCPKG_INSTALLED_DIR": {
+					"value": "${sourceDir}/build/dependencies",
+					"type": "PATH"
+				}
+			}
+		},
+
+		{
+			"name": "windows-release",
+			"displayName": "Windows Release",
+			"description": "Configuração de distribuição",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "x64",
+			"binaryDir": "${sourceDir}/build/release",
+			"cacheVariables": {
+				"CMAKE_CXX_STANDARD": "20",
+				"BUILD_TESTS": "OFF",
+				"CMAKE_TOOLCHAIN_FILE": {
+					"value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+					"type": "FILEPATH"
+				},
+				"VCPKG_INSTALLED_DIR": {
+					"value": "${sourceDir}/build/dependencies",
+					"type": "PATH"
+				}
+			}
+		}
+	],
+
+	"buildPresets": [
+		{
+			"name": "debug",
+			"displayName": "Build Debug",
+			"configurePreset": "windows-debug",
+			"configuration": "Debug"
+		},
+
+		{
+			"name": "release",
+			"displayName": "Build Release",
+			"configurePreset": "windows-release",
+			"configuration": "Release"
+		}
+	],
+
+	"testPresets": [
+		{
+			"name": "debug-tests",
+			"displayName": "Debug Tests",
+			"configurePreset": "windows-debug",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			}
+		}
+	]
+}
